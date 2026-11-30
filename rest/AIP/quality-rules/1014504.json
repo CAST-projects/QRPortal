@@ -1,0 +1,83 @@
+{
+    "id": 1014504,
+    "name": "Avoid undocumented Functions (FOCUS)",
+    "href": "AIP/quality-rules/1014504",
+    "critical": false,
+    "severity": 10,
+    "maxWeight": 7,
+    "extension": {
+        "name": "com.castsoftware.focus",
+        "href": "AIP/extensions/com.castsoftware.focus"
+    },
+    "description": "This quality rule reports all FOCUS Functions (user-defined functions created with DEFINE FUNCTION) with no comments.",
+    "output": "This rule lists all undocumented FOCUS Functions.\nIt provides the following information:\n- Function full name",
+    "rationale": "Maintainability of the code is facilitated if there is documentation in the code. This rule will ensure there are comments within or in front of the Functions.",
+    "reference": "CWE-1053: Missing Documentation for Design\nhttps://cwe.mitre.org/data/definitions/1053.html",
+    "remediation": "Add '-*' comments in front of Functions (or into them) to explain what is their goal, their arguments and their result.",
+    "remediationSample": "-* FULLNAME - 'LAST, First' display name of an employee\n-* LAST: last name (uppercased in the result), FIRST: first name\nDEFINE FUNCTION FULLNAME (LAST/A20, FIRST/A15)\nFULLNAME/A40 = UPCASE(20, LAST, 'A20') || ', ' || FIRST;\nEND",
+    "sample": "DEFINE FUNCTION FULLNAME (LAST/A20, FIRST/A15)\nFULLNAME/A40 = UPCASE(20, LAST, 'A20') || ', ' || FIRST;\nEND",
+    "total": "Number of FOCUS Functions",
+    "alternativeName": "Make sure to explain the goal, objective that a Function achieves to improve its maintainability",
+    "businessCriteria": [
+        {
+            "id": 60012,
+            "name": "Changeability",
+            "href": "AIP/business-criteria/60012"
+        },
+        {
+            "id": 66033,
+            "name": "Documentation",
+            "href": "AIP/business-criteria/66033"
+        },
+        {
+            "id": 60011,
+            "name": "Transferability",
+            "href": "AIP/business-criteria/60011"
+        }
+    ],
+    "technicalCriteria": [
+        {
+            "id": 61028,
+            "name": "Documentation - Volume of Comments",
+            "href": "AIP/technical-criteria/61028",
+            "weight": 7,
+            "critical": false
+        }
+    ],
+    "technologies": [
+        {
+            "id": 1014500,
+            "name": "FOCUS",
+            "href": "AIP/technologies/1014500"
+        }
+    ],
+    "qualityStandards": [
+        {
+            "id": "CWE-710",
+            "name": "Improper Adherence to Coding Standards [Pillar]",
+            "href": "AIP/quality-standards/CWE/items/CWE-710",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1053",
+            "name": "Missing Documentation for Design [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-1053",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1059",
+            "name": "Insufficient Technical Documentation [Class]",
+            "href": "AIP/quality-standards/CWE/items/CWE-1059",
+            "standard": "CWE"
+        }
+    ],
+    "parameters": [
+        
+    ],
+    "thresholds": [
+        50.0,
+        90.0,
+        95.0,
+        99.0
+    ]
+}

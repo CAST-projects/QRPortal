@@ -1,0 +1,112 @@
+{
+    "id": 1014510,
+    "name": "Avoid Procedures with High Fan-Out (FOCUS)",
+    "href": "AIP/quality-rules/1014510",
+    "critical": false,
+    "severity": 10,
+    "maxWeight": 5,
+    "extension": {
+        "name": "com.castsoftware.focus",
+        "href": "AIP/extensions/com.castsoftware.focus"
+    },
+    "associatedValueName": "Fan-Out",
+    "description": "This rule searches for FOCUS Procedures with High Fan-Out (Fan-Out > X) (by default X=10). The Fan-Out of a procedure is the number of other callables that are referenced in it. Multiple calls from the procedure to the same callable are counted as one for the Fan-Out calculation.\nThe threshold level is a parameter that can be changed at will.",
+    "output": "Associated to each FOCUS Procedure with violations, the Quality Rule provides:\n- The Fan-Out",
+    "rationale": "The higher the number of referenced Artifacts, the more difficult the maintenance and evolution as all updates in referenced Artifacts will have to be tested and taken into account.\nA procedure with high fan-out depends on many other components, so its behavior is hard to understand, test and deploy on its own, and changes anywhere in its dependency set are likely to affect it.",
+    "reference": "CISQ : Excessive multi-tier fan-in/fan-out\nASCMM-MNT-4 Callable and Method Control Element Number of Outward Calls\nhttps://www.it-cisq.org/standards/code-quality-standards/",
+    "remediation": "Break the procedure into smaller procedures, each with one responsibility, so that every new procedure calls only a few others. Group related calls behind a single procedure or Function, and remove obsolete or duplicate calls. If the procedure is a legitimate orchestration driver, document it as one so that the higher fan-out can be accepted.",
+    "total": "Number of FOCUS Procedures",
+    "alternativeName": "Reduce the number of procedures, functions and programs a procedure calls to keep it easy to understand and test",
+    "businessCriteria": [
+        {
+            "id": 66032,
+            "name": "Architectural Design",
+            "href": "AIP/business-criteria/66032"
+        },
+        {
+            "id": 60012,
+            "name": "Changeability",
+            "href": "AIP/business-criteria/60012"
+        },
+        {
+            "id": 60013,
+            "name": "Robustness",
+            "href": "AIP/business-criteria/60013"
+        },
+        {
+            "id": 60011,
+            "name": "Transferability",
+            "href": "AIP/business-criteria/60011"
+        }
+    ],
+    "technicalCriteria": [
+        {
+            "id": 61013,
+            "name": "Architecture - Object-level Dependencies",
+            "href": "AIP/technical-criteria/61013",
+            "weight": 5,
+            "critical": false
+        }
+    ],
+    "technologies": [
+        {
+            "id": 1014500,
+            "name": "FOCUS",
+            "href": "AIP/technologies/1014500"
+        }
+    ],
+    "qualityStandards": [
+        {
+            "id": "ASCMM-MNT-4",
+            "name": "Callable and Method Control Element Number of Outward Calls",
+            "href": "AIP/quality-standards/CISQ/items/ASCMM-MNT-4",
+            "standard": "CISQ"
+        },
+        {
+            "id": "CWE-710",
+            "name": "Improper Adherence to Coding Standards [Pillar]",
+            "href": "AIP/quality-standards/CWE/items/CWE-710",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1048",
+            "name": "Invokable Control Element with Large Number of Outward Calls [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-1048",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1048",
+            "name": "Invokable Control Element with Large Number of Outward Calls [Base]",
+            "href": "AIP/quality-standards/ISO-5055/items/CWE-1048",
+            "standard": "ISO-5055"
+        },
+        {
+            "id": "CWE-1048",
+            "name": "Invokable Control Element with Large Number of Outward Calls [Base]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-1048",
+            "standard": "OMG-ASCQM"
+        }
+    ],
+    "parameters": [
+        {
+            "name": "Max Fan-Out",
+            "description": "Maximum Fan-Out for Procedures",
+            "technologies": [
+                {
+                    "id": 1014500,
+                    "name": "FOCUS",
+                    "href": "AIP/technologies/1014500",
+                    "values": [
+                        10
+                    ]
+                }
+            ]
+        }
+    ],
+    "thresholds": [
+        50.0,
+        90.0,
+        95.0,
+        99.0
+    ]
+}

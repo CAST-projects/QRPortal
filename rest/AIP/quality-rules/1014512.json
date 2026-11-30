@@ -1,0 +1,83 @@
+{
+    "id": 1014512,
+    "name": "Avoid Functions with High Fan-In (FOCUS)",
+    "href": "AIP/quality-rules/1014512",
+    "critical": false,
+    "severity": 10,
+    "maxWeight": 1,
+    "extension": {
+        "name": "com.castsoftware.focus",
+        "href": "AIP/extensions/com.castsoftware.focus"
+    },
+    "associatedValueName": "Fan-In",
+    "description": "This rule searches for FOCUS Functions (user-defined functions created with DEFINE FUNCTION) with High Fan-In (Fan-In > X) (by default X=10). The Fan-In of a Function is the number of other callables that reference it. Multiple calls to the Function from the same callable are counted as one for the Fan-In calculation.\nThe threshold level is a parameter that can be changed at will.",
+    "output": "Associated to each FOCUS Function with violations, the Quality Rule provides:\n- The Fan-In",
+    "rationale": "The higher the number of referenced Artifacts, the more difficult the maintenance and evolution as all updates in referenced Artifacts will have to be tested and taken into account.",
+    "reference": "CISQ : Excessive multi-tier fan-in/fan-out\nhttps://www.it-cisq.org/standards/code-quality-standards/",
+    "remediation": "Try to reduce the number of references by other artifacts. Keep heavily used Functions small, stable and documented (arguments, result format).",
+    "total": "Number of FOCUS Functions",
+    "alternativeName": "Keep heavily called functions small, stable and documented to limit the impact of their changes",
+    "businessCriteria": [
+        {
+            "id": 66032,
+            "name": "Architectural Design",
+            "href": "AIP/business-criteria/66032"
+        },
+        {
+            "id": 60012,
+            "name": "Changeability",
+            "href": "AIP/business-criteria/60012"
+        },
+        {
+            "id": 60013,
+            "name": "Robustness",
+            "href": "AIP/business-criteria/60013"
+        },
+        {
+            "id": 60011,
+            "name": "Transferability",
+            "href": "AIP/business-criteria/60011"
+        }
+    ],
+    "technicalCriteria": [
+        {
+            "id": 61013,
+            "name": "Architecture - Object-level Dependencies",
+            "href": "AIP/technical-criteria/61013",
+            "weight": 1,
+            "critical": false
+        }
+    ],
+    "technologies": [
+        {
+            "id": 1014500,
+            "name": "FOCUS",
+            "href": "AIP/technologies/1014500"
+        }
+    ],
+    "qualityStandards": [
+        
+    ],
+    "parameters": [
+        {
+            "name": "Max Fan-In",
+            "description": "Maximum Fan-In for Functions",
+            "technologies": [
+                {
+                    "id": 1014500,
+                    "name": "FOCUS",
+                    "href": "AIP/technologies/1014500",
+                    "values": [
+                        10
+                    ]
+                }
+            ]
+        }
+    ],
+    "thresholds": [
+        50.0,
+        90.0,
+        95.0,
+        99.0
+    ]
+}
