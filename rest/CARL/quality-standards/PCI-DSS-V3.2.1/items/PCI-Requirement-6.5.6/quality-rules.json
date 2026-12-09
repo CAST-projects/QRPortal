@@ -63,7 +63,7 @@
     },
     {
         "id": 7438,
-        "name": "Ensure to declare the field that hold the unique instance as static final and initialize it in the declaration or synchronize the method that initialize the field",
+        "name": "Declare the field that holds the unique instance as static final and initialize it in the declaration, synchronize the method that initializes the field, use a single-element enum, or use a double-checked lock on a volatile field.",
         "href": "AIP/quality-rules/7438",
         "critical": true,
         "severity": 20,
