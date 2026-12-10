@@ -13,6 +13,7 @@
     "description": "This quality rule reports all Programs with a ratio comment/code <= X % (by default X=5)\nThe threshold is a parameter and can be changed at will.",
     "output": "This report lists all Rexx Programs with comment/code ratio lower than X %\nIt provides the following information:\n Program full name, comment/code ratio",
     "rationale": "Maintainability of the code is facilitated if there is documentation in the code. This rule will ensure there are comments within the Programs.",
+    "reference": "Rexx Programming: Best Practices\nhttps://rexxinfo.org/info/articles/best_coding_practices_for_rexx.html",
     "remediation": "Enrich Program code with comments",
     "total": "Number of Rexx Programs",
     "alternativeName": "Enrich your code with comments to give an overview of the code to improve maintainability",

@@ -1,0 +1,112 @@
+{
+    "id": 1014216,
+    "name": "Avoid Routines with High Fan-Out (Rexx)",
+    "href": "AIP/quality-rules/1014216",
+    "critical": false,
+    "severity": 10,
+    "maxWeight": 1,
+    "extension": {
+        "name": "com.castsoftware.rexx",
+        "href": "AIP/extensions/com.castsoftware.rexx"
+    },
+    "associatedValueName": "Fan-Out",
+    "description": "This rule searches for all the routines having the number of other callables that are referenced in it too high. When computing the Fan-Out of a routine, multiple calls from it to the same callable are counted as one.\nThe threshold is a parameter and can be changed at will.",
+    "output": "Associated to each Rexx Routine with violations, the Quality Rule provides:\n- The Fan-Out",
+    "rationale": "The higher the number of referenced callables, the more difficult the maintenance and evolution as all updates in referenced Artifacts will have to be tested and taken into account.",
+    "reference": "CISQ : Excessive multi-tier fan-in/fan-out\nASCMM-MNT-4 Callable and Method Control Element Number of Outward Calls\nhttps://www.it-cisq.org/standards/code-quality-standards/",
+    "remediation": "Try to reduce the number of references to other artifacts.",
+    "total": "Number of Rexx Routines",
+    "alternativeName": "Avoid Routines with High Fan-Out (Rexx)",
+    "businessCriteria": [
+        {
+            "id": 66032,
+            "name": "Architectural Design",
+            "href": "AIP/business-criteria/66032"
+        },
+        {
+            "id": 60012,
+            "name": "Changeability",
+            "href": "AIP/business-criteria/60012"
+        },
+        {
+            "id": 60013,
+            "name": "Robustness",
+            "href": "AIP/business-criteria/60013"
+        },
+        {
+            "id": 60011,
+            "name": "Transferability",
+            "href": "AIP/business-criteria/60011"
+        }
+    ],
+    "technicalCriteria": [
+        {
+            "id": 61013,
+            "name": "Architecture - Object-level Dependencies",
+            "href": "AIP/technical-criteria/61013",
+            "weight": 1,
+            "critical": false
+        }
+    ],
+    "technologies": [
+        {
+            "id": 1014200,
+            "name": "Rexx",
+            "href": "AIP/technologies/1014200"
+        }
+    ],
+    "qualityStandards": [
+        {
+            "id": "ASCMM-MNT-4",
+            "name": "Callable and Method Control Element Number of Outward Calls",
+            "href": "AIP/quality-standards/CISQ/items/ASCMM-MNT-4",
+            "standard": "CISQ"
+        },
+        {
+            "id": "CWE-710",
+            "name": "Improper Adherence to Coding Standards [Pillar]",
+            "href": "AIP/quality-standards/CWE/items/CWE-710",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1048",
+            "name": "Invokable Control Element with Large Number of Outward Calls [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-1048",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1048",
+            "name": "Invokable Control Element with Large Number of Outward Calls [Base]",
+            "href": "AIP/quality-standards/ISO-5055/items/CWE-1048",
+            "standard": "ISO-5055"
+        },
+        {
+            "id": "CWE-1048",
+            "name": "Invokable Control Element with Large Number of Outward Calls [Base]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-1048",
+            "standard": "OMG-ASCQM"
+        }
+    ],
+    "parameters": [
+        {
+            "name": "Max Fan-Out",
+            "description": "Maximum Fan-Out for Routines",
+            "technologies": [
+                {
+                    "id": 1014200,
+                    "name": "Rexx",
+                    "href": "AIP/technologies/1014200",
+                    "values": [
+                        5
+                    ]
+                }
+            ]
+        }
+    ],
+    "thresholds": [
+        50.0,
+        90.0,
+        95.0,
+        99.0
+    ]
+}

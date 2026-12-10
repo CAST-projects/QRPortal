@@ -1,0 +1,180 @@
+{
+    "id": 1014226,
+    "name": "Avoid single-record EXECIO inside loops (Rexx)",
+    "href": "AIP/quality-rules/1014226",
+    "critical": true,
+    "severity": 30,
+    "maxWeight": 7,
+    "extension": {
+        "name": "com.castsoftware.rexx",
+        "href": "AIP/extensions/com.castsoftware.rexx"
+    },
+    "associatedValueName": "Number of violation occurrences",
+    "description": "This rule reports EXECIO commands that read or write a single record (DISKR or DISKW with a literal count of 1) inside a repetitive DO loop: DO WHILE, DO UNTIL, DO FOREVER, DO n, or DO with a control variable, at any nesting depth. The records can go through the data stack or a stem: each EXECIO is a separate call either way. The rule applies whatever the host command environment (TSO or MVS). The violation is reported on the Program or Routine that contains the EXECIO.\nEXECIO with DISKRU is not reported: updating records in place requires reading and rewriting them one at a time. A variable count, EXECIO *, a loop built with SIGNAL, and an EXECIO in a routine called from a loop are not detected.",
+    "output": "Associated to each Rexx Routine or Rexx Program with violations, the Quality Rule provides:\n- The number of violation occurrences\n- Bookmarks for violation occurrences found in the source code",
+    "rationale": "Each EXECIO is a separate host command: REXX builds the command string and passes it to TSO/E, which parses it and locates the file before transferring any data. Reading or writing one record per call repeats this overhead for every record, so on files with many records the CPU and elapsed time are many times higher than with block reads or writes, and they grow with the size of the file.",
+    "reference": "ASCPEM-PRF-8 Control Elements Requiring Significant Resource Element within Control Flow Loop Block\nhttps://www.omg.org/spec/ASCPEM/1.0/PDF\n\nz/OS TSO/E REXX User's Guide (SA32-0982): Using EXECIO\nhttps://www.ibm.com/docs/en/zos/3.2.0?topic=processing-using-execio",
+    "remediation": "Read records in blocks with EXECIO n DISKR ddname (STEM var., with n between 500 and 5000, and loop until RC = 2 (end of file). Build the output records in a stem and write them with one EXECIO n DISKW ddname (STEM var. call. Use EXECIO * only when the file is known to be small enough to fit in the region.",
+    "remediationSample": "\"ALLOC F(INDD) DA('PROD.DATA') SHR REUSE\"\ncount = 0\ndo until rc = 2\n  \"EXECIO 1000 DISKR INDD (STEM rec.\"\n  if rc > 2 then exit 8\n  count = count + rec.0\nend\n\"EXECIO 0 DISKR INDD (FINIS\"",
+    "sample": "\"ALLOC F(INDD) DA('PROD.DATA') SHR REUSE\"\ncount = 0\ndo forever\n  \"EXECIO 1 DISKR INDD\"\n  if rc <> 0 then leave\n  parse pull rec\n  count = count + 1\nend\n\"EXECIO 0 DISKR INDD (FINIS\"",
+    "total": "Number of Rexx Routines and Rexx Programs",
+    "alternativeName": "Read and write records in blocks with EXECIO, not one per call in a loop (Rexx)",
+    "businessCriteria": [
+        {
+            "id": 60014,
+            "name": "Efficiency",
+            "href": "AIP/business-criteria/60014"
+        },
+        {
+            "id": 20140522,
+            "name": "Green",
+            "href": "AIP/business-criteria/20140522"
+        },
+        {
+            "id": 66031,
+            "name": "Programming Practices",
+            "href": "AIP/business-criteria/66031"
+        }
+    ],
+    "technicalCriteria": [
+        {
+            "id": 66068,
+            "name": "Efficiency - Expensive Calls in Loops",
+            "href": "AIP/technical-criteria/66068",
+            "weight": 7,
+            "critical": true
+        }
+    ],
+    "technologies": [
+        {
+            "id": 1014200,
+            "name": "Rexx",
+            "href": "AIP/technologies/1014200"
+        }
+    ],
+    "qualityStandards": [
+        {
+            "id": "AIP-CWE-1050",
+            "name": "Excessive Platform Resource Consumption within a Loop",
+            "href": "AIP/quality-standards/AIP-STRUCTURAL-FLAW/items/AIP-CWE-1050",
+            "standard": "AIP-STRUCTURAL-FLAW"
+        },
+        {
+            "id": "ASCMM-MNT-14",
+            "name": "Callable and Method Control Element Excessive Number of Control Elements involving Data Element from Data Manager or File Resource",
+            "href": "AIP/quality-standards/CISQ/items/ASCMM-MNT-14",
+            "standard": "CISQ"
+        },
+        {
+            "id": "ASCPEM-PRF-8",
+            "name": "Control Elements Requiring Significant Resource Element within Control Flow Loop Block",
+            "href": "AIP/quality-standards/CISQ/items/ASCPEM-PRF-8",
+            "standard": "CISQ"
+        },
+        {
+            "id": "ASCPEM-PRF-12",
+            "name": "Storable and Member Data Element Excessive Number of Aggregated Storable and Member Data Elements",
+            "href": "AIP/quality-standards/CISQ/items/ASCPEM-PRF-12",
+            "standard": "CISQ"
+        },
+        {
+            "id": "CWE-400",
+            "name": "Uncontrolled Resource Consumption [Class]",
+            "href": "AIP/quality-standards/CWE/items/CWE-400",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-405",
+            "name": "Asymmetric Resource Consumption (Amplification) [Class]",
+            "href": "AIP/quality-standards/CWE/items/CWE-405",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-664",
+            "name": "Improper Control of a Resource Through its Lifetime [Pillar]",
+            "href": "AIP/quality-standards/CWE/items/CWE-664",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-710",
+            "name": "Improper Adherence to Coding Standards [Pillar]",
+            "href": "AIP/quality-standards/CWE/items/CWE-710",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1043",
+            "name": "Data Element Aggregating an Excessively Large Number of Non-Primitive Elements [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-1043",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1050",
+            "name": "Excessive Platform Resource Consumption within a Loop [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-1050",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1084",
+            "name": "Invokable Control Element with Excessive File or Data Access Operations [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-1084",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1093",
+            "name": "Excessively Complex Data Representation [Class]",
+            "href": "AIP/quality-standards/CWE/items/CWE-1093",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-1043",
+            "name": "Data Element Aggregating an Excessively Large Number of Non-Primitive Elements [Base]",
+            "href": "AIP/quality-standards/ISO-5055/items/CWE-1043",
+            "standard": "ISO-5055"
+        },
+        {
+            "id": "CWE-1050",
+            "name": "Excessive Platform Resource Consumption within a Loop [Base]",
+            "href": "AIP/quality-standards/ISO-5055/items/CWE-1050",
+            "standard": "ISO-5055"
+        },
+        {
+            "id": "CWE-1084",
+            "name": "Invokable Control Element with Excessive File or Data Access Operations [Base]",
+            "href": "AIP/quality-standards/ISO-5055/items/CWE-1084",
+            "standard": "ISO-5055"
+        },
+        {
+            "id": "CWE-1043",
+            "name": "Data Element Aggregating an Excessively Large Number of Non-Primitive Elements [Base]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-1043",
+            "standard": "OMG-ASCQM"
+        },
+        {
+            "id": "CWE-1050",
+            "name": "Excessive Platform Resource Consumption within a Loop [Base]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-1050",
+            "standard": "OMG-ASCQM"
+        },
+        {
+            "id": "CWE-1084",
+            "name": "Invokable Control Element with Excessive File or Data Access Operations [Base]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-1084",
+            "standard": "OMG-ASCQM"
+        },
+        {
+            "id": "CWE-1093",
+            "name": "Excessively Complex Data Representation [Class]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-1093",
+            "standard": "OMG-ASCQM"
+        }
+    ],
+    "parameters": [
+        
+    ],
+    "thresholds": [
+        98.0,
+        99.0,
+        99.5,
+        99.99
+    ]
+}

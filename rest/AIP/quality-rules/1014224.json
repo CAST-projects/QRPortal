@@ -1,0 +1,221 @@
+{
+    "id": 1014224,
+    "name": "Avoid unchecked return code (RC) after a host command (Rexx)",
+    "href": "AIP/quality-rules/1014224",
+    "critical": true,
+    "severity": 20,
+    "maxWeight": 8,
+    "extension": {
+        "name": "com.castsoftware.rexx",
+        "href": "AIP/extensions/com.castsoftware.rexx"
+    },
+    "associatedValueName": "Number of violation occurrences",
+    "description": "This rule reports data transfers and program calls whose return code is not checked: the special variable RC is not referenced in the same Program or Routine after the command and before the next host command, a label, or the end of the routine. A reference in a condition (IF, WHEN, DO WHILE, DO UNTIL), an assignment (saverc = rc) or a propagation (EXIT RC, RETURN RC) counts as a check. The violation is reported on the Program or Routine that contains the command.\nThe rule covers only the commands whose failure lets the exec go on silently with missing or wrong data:\n- data transfers: EXECIO DISKR, DISKRU and DISKW with records to read or write (not EXECIO 0, which only opens or closes the file), TSO REPRO, and the ISPF services LMGET, LMPUT, LMMADD and LMMREP;\n- program calls: TSO CALL 'dsn' and every command of the LINK, LINKMVS, LINKPGM, ATTACH, ATTCHMVS and ATTCHPGM environments, whose RC is the result of the program.\nThe other commands are not covered, their failure being visible or harmless: the commands preparing a transfer (ALLOC, ALLOCATE, LIBDEF, LMINIT, LMOPEN, EXECIO 0), whose failure makes the transfer fail; data set management (DELETE, often left unchecked on purpose to delete a data set that may not exist, RENAME); SUBMIT, for which TSO displays its own error message; the ISPF file tailoring services FTOPEN, FTINCL and FTCLOSE, whose failure shows in the job they build; ISPF DISPLAY and TBDISPL, whose RC 8 means the user pressed END.\nThe rule doesn't fire when an ERROR condition trap (SIGNAL ON ERROR or CALL ON ERROR) is enabled earlier in the same Program or Routine, or in the Program's top-level code, and not disabled since. An ON FAILURE trap alone doesn't count: it only traps commands that could not run.",
+    "output": "Associated to each violation, the following information is provided:\n- The number of violation occurrences\n- Bookmarks for violation occurrences found in the source code",
+    "rationale": "When a host command fails, the exec does not stop: execution continues with the special variable RC set to a non-zero value. A failed EXECIO or REPRO that goes unchecked leaves the exec working on stale input, or loses its output, without any sign of it. The RC of a called program is its result: ignoring it lets the exec go on as if the program had worked.\nThe check belongs in the same Program or Routine as the command: a reviewer can then see at once that the command is checked and what happens when it fails.",
+    "reference": "CWE-252: Unchecked Return Value\nhttps://cwe.mitre.org/data/definitions/252.html\n\nz/OS TSO/E REXX Reference (SA32-0972): Commands and the RC variable\nhttps://www.ibm.com/docs/en/zos/3.1.0?topic=tsoe-zos-rexx-reference",
+    "remediation": "Test RC right after each command the rule covers, and branch to a common error routine that reports the command, the RC and SIGL. Alternatively, enable CALL ON ERROR or SIGNAL ON ERROR at the start of the exec: an ERROR trap also catches commands that could not run, unless an ON FAILURE trap is set.",
+    "remediationSample": "address TSO\n\"ALLOC F(OUT) DA('PROD.REPORT') OLD REUSE\"\n\"EXECIO\" line.0 \"DISKW OUT (STEM line. FINIS\"\nif rc <> 0 then call abort 'EXECIO rc='rc\n\"FREE F(OUT)\"\naddress LINKMVS \"PAYCALC\"\nif rc <> 0 then call abort 'PAYCALC rc='rc\nexit 0\n\nabort:\n  parse arg message\n  say message 'at line' sigl\n  exit 8",
+    "sample": "address TSO\n\"ALLOC F(OUT) DA('PROD.REPORT') OLD REUSE\"\n\"EXECIO\" line.0 \"DISKW OUT (STEM line. FINIS\"   /* VIOLATION: RC not checked */\n/* the exec goes on as if the report had been written */\n\"FREE F(OUT)\"\naddress LINKMVS \"PAYCALC\"                         /* VIOLATION: RC not checked */\nexit 0",
+    "total": "Number of Rexx Routines and Rexx Programs",
+    "alternativeName": "Avoid unchecked return code (RC) after a host command (Rexx)",
+    "businessCriteria": [
+        {
+            "id": 20140522,
+            "name": "Green",
+            "href": "AIP/business-criteria/20140522"
+        },
+        {
+            "id": 66031,
+            "name": "Programming Practices",
+            "href": "AIP/business-criteria/66031"
+        },
+        {
+            "id": 60013,
+            "name": "Robustness",
+            "href": "AIP/business-criteria/60013"
+        },
+        {
+            "id": 60016,
+            "name": "Security",
+            "href": "AIP/business-criteria/60016"
+        }
+    ],
+    "technicalCriteria": [
+        {
+            "id": 61014,
+            "name": "Programming Practices - Error and Exception Handling",
+            "href": "AIP/technical-criteria/61014",
+            "weight": 8,
+            "critical": true
+        }
+    ],
+    "technologies": [
+        {
+            "id": 1014200,
+            "name": "Rexx",
+            "href": "AIP/technologies/1014200"
+        }
+    ],
+    "qualityStandards": [
+        {
+            "id": "ASCRM-CWE-252-data",
+            "name": "Unchecked Return Parameter Value of named Callable and Method Control Element with Read, Write, and Manage Access to Data Resource",
+            "href": "AIP/quality-standards/CISQ/items/ASCRM-CWE-252-data",
+            "standard": "CISQ"
+        },
+        {
+            "id": "CWE-221",
+            "name": "Information Loss or Omission [Class]",
+            "href": "AIP/quality-standards/CWE/items/CWE-221",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-223",
+            "name": "Omission of Security-relevant Information [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-223",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-252",
+            "name": "Unchecked Return Value [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-252",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-391",
+            "name": "Unchecked Error Condition [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-391",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-664",
+            "name": "Improper Control of a Resource Through its Lifetime [Pillar]",
+            "href": "AIP/quality-standards/CWE/items/CWE-664",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-703",
+            "name": "Improper Check or Handling of Exceptional Conditions [Pillar]",
+            "href": "AIP/quality-standards/CWE/items/CWE-703",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-754",
+            "name": "Improper Check for Unusual or Exceptional Conditions [Class]",
+            "href": "AIP/quality-standards/CWE/items/CWE-754",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-778",
+            "name": "Insufficient Logging [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-778",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-252",
+            "name": "Unchecked Return Value [Base]",
+            "href": "AIP/quality-standards/ISO-5055/items/CWE-252",
+            "standard": "ISO-5055"
+        },
+        {
+            "id": "CWE-391",
+            "name": "Unchecked Error Condition [Base]",
+            "href": "AIP/quality-standards/ISO-5055/items/CWE-391",
+            "standard": "ISO-5055"
+        },
+        {
+            "id": "CWE-703",
+            "name": "Improper Check or Handling of Exceptional Conditions [Pillar]",
+            "href": "AIP/quality-standards/ISO-5055/items/CWE-703",
+            "standard": "ISO-5055"
+        },
+        {
+            "id": "CWE-778",
+            "name": "Insufficient Logging [Base]",
+            "href": "AIP/quality-standards/ISO-5055/items/CWE-778",
+            "standard": "ISO-5055"
+        },
+        {
+            "id": "NIST-SI-11",
+            "name": "Error Handling",
+            "href": "AIP/quality-standards/NIST-SP-800-53/items/NIST-SI-11",
+            "standard": "NIST-SP-800-53"
+        },
+        {
+            "id": "NIST-SI-11",
+            "name": "Error Handling",
+            "href": "AIP/quality-standards/NIST-SP-800-53R4/items/NIST-SI-11",
+            "standard": "NIST-SP-800-53R4"
+        },
+        {
+            "id": "CWE-252",
+            "name": "Unchecked Return Value [Base]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-252",
+            "standard": "OMG-ASCQM"
+        },
+        {
+            "id": "CWE-391",
+            "name": "Unchecked Error Condition [Base]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-391",
+            "standard": "OMG-ASCQM"
+        },
+        {
+            "id": "CWE-703",
+            "name": "Improper Check or Handling of Exceptional Conditions [Pillar]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-703",
+            "standard": "OMG-ASCQM"
+        },
+        {
+            "id": "CWE-778",
+            "name": "Insufficient Logging [Base]",
+            "href": "AIP/quality-standards/OMG-ASCQM/items/CWE-778",
+            "standard": "OMG-ASCQM"
+        },
+        {
+            "id": "A10-2025",
+            "name": "Mishandling of Exceptional Conditions",
+            "href": "AIP/quality-standards/OWASP/items/A10-2025",
+            "standard": "OWASP"
+        },
+        {
+            "id": "PCI-Requirement-6.5.5",
+            "name": "Improper error handling",
+            "href": "AIP/quality-standards/PCI-DSS-V3.1/items/PCI-Requirement-6.5.5",
+            "standard": "PCI-DSS-V3.1"
+        },
+        {
+            "id": "PCI-Requirement-6.5.5",
+            "name": "Improper error handling",
+            "href": "AIP/quality-standards/PCI-DSS-V3.2.1/items/PCI-Requirement-6.5.5",
+            "standard": "PCI-DSS-V3.2.1"
+        },
+        {
+            "id": "PCI-DSS4-Requirement-6.2.4",
+            "name": "Software engineering techniques or other methods are defined and in use by software development personnel to prevent or mitigate common software attacks and related vulnerabilities",
+            "href": "AIP/quality-standards/PCI-DSS-V4/items/PCI-DSS4-Requirement-6.2.4",
+            "standard": "PCI-DSS-V4"
+        },
+        {
+            "id": "STIG-V-222656",
+            "name": "The application must not be subject to error handling vulnerabilities.",
+            "href": "AIP/quality-standards/STIG-V5/items/STIG-V-222656",
+            "standard": "STIG-V5"
+        },
+        {
+            "id": "STIG-V-222656",
+            "name": "The application must not be subject to error handling vulnerabilities.",
+            "href": "AIP/quality-standards/STIG-V6/items/STIG-V-222656",
+            "standard": "STIG-V6"
+        }
+    ],
+    "parameters": [
+        
+    ],
+    "thresholds": [
+        98.0,
+        99.0,
+        99.5,
+        99.99
+    ]
+}

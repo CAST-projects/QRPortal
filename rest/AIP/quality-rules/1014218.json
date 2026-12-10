@@ -1,0 +1,187 @@
+{
+    "id": 1014218,
+    "name": "Avoid using TRACE in production execs (Rexx)",
+    "href": "AIP/quality-rules/1014218",
+    "critical": false,
+    "severity": 10,
+    "maxWeight": 5,
+    "extension": {
+        "name": "com.castsoftware.rexx",
+        "href": "AIP/extensions/com.castsoftware.rexx"
+    },
+    "associatedValueName": "Number of violation occurrences",
+    "description": "This rule detects TRACE instructions, and calls to the TRACE() built-in function, that switch on a debugging trace without any condition. The rule covers settings whose option starts with A (All), I (Intermediates) or R (Results), and any setting with the ? prefix (interactive debug). Only the first letter of the option counts, so TRACE R, TRACE Results, TRACE 'r' and CALL TRACE '?R' are all detected. The violation is reported on the Program or Routine that contains the instruction.\nThe rule doesn't fire when the instruction is inside an IF, WHEN or OTHERWISE branch, which is how a debug parameter normally drives tracing. It also doesn't fire when the setting is computed: TRACE VALUE expression, TRACE (expression), or TRACE() with a non-constant argument. The settings C, E, F, L, N, O and S are not detected, nor are numeric settings, TRACE with no option, and TRACE() with no argument.",
+    "output": "Associated to each Rexx Routine or Rexx Program with violations, the Quality Rule provides:\n- The number of violation occurrences\n- Bookmarks for violation occurrences found in the source code",
+    "rationale": "Trace output goes to the terminal, or to SYSTSPRT in batch, and ends up in job logs that operators and spool browsers can read. TRACE A displays every clause, TRACE R also shows the result of every expression, and TRACE I shows every intermediate value. That output includes passwords, keys and personal data held in literals or variables. Interactive trace (TRACE ?) also pauses after each clause for debug input, which a batch job cannot supply.",
+    "reference": "CWE-489: Active Debug Code\nhttps://cwe.mitre.org/data/definitions/489.html\n\nCWE-532: Insertion of Sensitive Information into Log File\nhttps://cwe.mitre.org/data/definitions/532.html\n\nOWASP Top Ten 2021 Category A09:2021 - Security Logging and Monitoring Failures\nhttps://top10.owasp.org/2021/A09_2021-Security_Logging_and_Monitoring_Failures/\n\nOWASP Top Ten 2025 Category A09:2025 - Security Logging and Alerting Failures\nhttps://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/\n\nz/OS TSO/E REXX Reference (SA32-0972): TRACE instruction\nhttps://www.ibm.com/docs/en/zos/3.1.0?topic=tsoe-zos-rexx-reference",
+    "remediation": "Remove constant TRACE settings, or make tracing depend on a debug parameter with TRACE N as the default. Switch tracing off (TRACE O) around any code that handles secrets.",
+    "remediationSample": "parse arg userid opt\nif opt = 'DEBUG' then trace r; else trace n\ntrace o; pw = getpw(userid)\ncall connect userid, pw",
+    "sample": "trace i\nparse arg userid\npw = getpw(userid)\ncall connect userid, pw",
+    "total": "Number of Rexx Routines and Rexx Programs",
+    "alternativeName": "Remove TRACE before moving to production",
+    "businessCriteria": [
+        {
+            "id": 20140522,
+            "name": "Green",
+            "href": "AIP/business-criteria/20140522"
+        },
+        {
+            "id": 60016,
+            "name": "Security",
+            "href": "AIP/business-criteria/60016"
+        }
+    ],
+    "technicalCriteria": [
+        {
+            "id": 66064,
+            "name": "Secure Coding - Weak Security Features",
+            "href": "AIP/technical-criteria/66064",
+            "weight": 5,
+            "critical": false
+        }
+    ],
+    "technologies": [
+        {
+            "id": 1014200,
+            "name": "Rexx",
+            "href": "AIP/technologies/1014200"
+        }
+    ],
+    "qualityStandards": [
+        {
+            "id": "CWE-200",
+            "name": "Exposure of Sensitive Information to an Unauthorized Actor [Class]",
+            "href": "AIP/quality-standards/CWE/items/CWE-200",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-489",
+            "name": "Active Debug Code [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-489",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-532",
+            "name": "Insertion of Sensitive Information into Log File [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-532",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-538",
+            "name": "Insertion of Sensitive Information into Externally-Accessible File or Directory [Base]",
+            "href": "AIP/quality-standards/CWE/items/CWE-538",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-664",
+            "name": "Improper Control of a Resource Through its Lifetime [Pillar]",
+            "href": "AIP/quality-standards/CWE/items/CWE-664",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-668",
+            "name": "Exposure of Resource to Wrong Sphere [Class]",
+            "href": "AIP/quality-standards/CWE/items/CWE-668",
+            "standard": "CWE"
+        },
+        {
+            "id": "CWE-710",
+            "name": "Improper Adherence to Coding Standards [Pillar]",
+            "href": "AIP/quality-standards/CWE/items/CWE-710",
+            "standard": "CWE"
+        },
+        {
+            "id": "NIST-AU-9",
+            "name": "Protection of Audit Information",
+            "href": "AIP/quality-standards/NIST-SP-800-53/items/NIST-AU-9",
+            "standard": "NIST-SP-800-53"
+        },
+        {
+            "id": "NIST-AU-9",
+            "name": "Protection of Audit Information",
+            "href": "AIP/quality-standards/NIST-SP-800-53R4/items/NIST-AU-9",
+            "standard": "NIST-SP-800-53R4"
+        },
+        {
+            "id": "A3-2017",
+            "name": "Sensitive Data Exposure",
+            "href": "AIP/quality-standards/OWASP/items/A3-2017",
+            "standard": "OWASP"
+        },
+        {
+            "id": "A6-2013",
+            "name": "Sensitive Data Exposure",
+            "href": "AIP/quality-standards/OWASP/items/A6-2013",
+            "standard": "OWASP"
+        },
+        {
+            "id": "A09-2021",
+            "name": "Security Logging and Monitoring Failures",
+            "href": "AIP/quality-standards/OWASP/items/A09-2021",
+            "standard": "OWASP"
+        },
+        {
+            "id": "A09-2025",
+            "name": "Logging & Alerting Failures",
+            "href": "AIP/quality-standards/OWASP/items/A09-2025",
+            "standard": "OWASP"
+        },
+        {
+            "id": "API6-2023",
+            "name": "Unrestricted Access to Sensitive Business Flows",
+            "href": "AIP/quality-standards/OWASP/items/API6-2023",
+            "standard": "OWASP"
+        },
+        {
+            "id": "PCI-Requirement-6.3.1",
+            "name": "Remove Development and Test Accounts, User IDs, and Passwords Before Release",
+            "href": "AIP/quality-standards/PCI-DSS-V3.1/items/PCI-Requirement-6.3.1",
+            "standard": "PCI-DSS-V3.1"
+        },
+        {
+            "id": "PCI-Requirement-6.3.1",
+            "name": "Remove Development and Test Accounts, User IDs, and Passwords Before Release",
+            "href": "AIP/quality-standards/PCI-DSS-V3.2.1/items/PCI-Requirement-6.3.1",
+            "standard": "PCI-DSS-V3.2.1"
+        },
+        {
+            "id": "PCI-DSS4-Requirement-2.2.2",
+            "name": "Vendor default accounts are managed",
+            "href": "AIP/quality-standards/PCI-DSS-V4/items/PCI-DSS4-Requirement-2.2.2",
+            "standard": "PCI-DSS-V4"
+        },
+        {
+            "id": "STIG-V-222444",
+            "name": "The application must not write sensitive data into the application logs.",
+            "href": "AIP/quality-standards/STIG-V5/items/STIG-V-222444",
+            "standard": "STIG-V5"
+        },
+        {
+            "id": "STIG-V-222610",
+            "name": "The application must generate error messages that provide information necessary for corrective actions without revealing information that could be exploited by adversaries.",
+            "href": "AIP/quality-standards/STIG-V5/items/STIG-V-222610",
+            "standard": "STIG-V5"
+        },
+        {
+            "id": "STIG-V-222444",
+            "name": "The application must not write sensitive data into the application logs.",
+            "href": "AIP/quality-standards/STIG-V6/items/STIG-V-222444",
+            "standard": "STIG-V6"
+        },
+        {
+            "id": "STIG-V-222610",
+            "name": "The application must generate error messages that provide information necessary for corrective actions without revealing information that could be exploited by adversaries.",
+            "href": "AIP/quality-standards/STIG-V6/items/STIG-V-222610",
+            "standard": "STIG-V6"
+        }
+    ],
+    "parameters": [
+        
+    ],
+    "thresholds": [
+        98.0,
+        99.0,
+        99.5,
+        99.99
+    ]
+}

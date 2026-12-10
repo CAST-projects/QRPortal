@@ -1,0 +1,83 @@
+{
+    "id": 1014214,
+    "name": "Avoid Routines with High Fan-In (Rexx)",
+    "href": "AIP/quality-rules/1014214",
+    "critical": false,
+    "severity": 10,
+    "maxWeight": 1,
+    "extension": {
+        "name": "com.castsoftware.rexx",
+        "href": "AIP/extensions/com.castsoftware.rexx"
+    },
+    "associatedValueName": "Fan-In",
+    "description": "This rule searches for the routines having the number of other callables that are referencing it too high. When computing the Fan-In of a routine, multiple calls to it from the same callable are counted as one.\nThe threshold level is a parameter that can be changed at will.",
+    "output": "Associated to each Rexx Routine with violations, the Quality Rule provides:\n- The Fan-In",
+    "rationale": "The higher the number of referenced Artifacts, the more difficult the maintenance and evolution as all updates in referenced Artifacts will have to be tested and taken into account.",
+    "reference": "CISQ : Excessive multi-tier fan-in/fan-out\nhttps://www.it-cisq.org/standards/code-quality-standards/",
+    "remediation": "Try to reduce the number of reference by other artifacts.",
+    "total": "Number of Rexx Routines",
+    "alternativeName": "Avoid Routines with High Fan-In (Rexx)",
+    "businessCriteria": [
+        {
+            "id": 66032,
+            "name": "Architectural Design",
+            "href": "AIP/business-criteria/66032"
+        },
+        {
+            "id": 60012,
+            "name": "Changeability",
+            "href": "AIP/business-criteria/60012"
+        },
+        {
+            "id": 60013,
+            "name": "Robustness",
+            "href": "AIP/business-criteria/60013"
+        },
+        {
+            "id": 60011,
+            "name": "Transferability",
+            "href": "AIP/business-criteria/60011"
+        }
+    ],
+    "technicalCriteria": [
+        {
+            "id": 61013,
+            "name": "Architecture - Object-level Dependencies",
+            "href": "AIP/technical-criteria/61013",
+            "weight": 1,
+            "critical": false
+        }
+    ],
+    "technologies": [
+        {
+            "id": 1014200,
+            "name": "Rexx",
+            "href": "AIP/technologies/1014200"
+        }
+    ],
+    "qualityStandards": [
+        
+    ],
+    "parameters": [
+        {
+            "name": "Max Fan-In",
+            "description": "Maximum Fan-In for Routines",
+            "technologies": [
+                {
+                    "id": 1014200,
+                    "name": "Rexx",
+                    "href": "AIP/technologies/1014200",
+                    "values": [
+                        5
+                    ]
+                }
+            ]
+        }
+    ],
+    "thresholds": [
+        50.0,
+        90.0,
+        95.0,
+        99.0
+    ]
+}

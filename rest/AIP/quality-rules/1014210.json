@@ -1,0 +1,83 @@
+{
+    "id": 1014210,
+    "name": "Avoid Programs with High Fan-In (Rexx)",
+    "href": "AIP/quality-rules/1014210",
+    "critical": false,
+    "severity": 10,
+    "maxWeight": 5,
+    "extension": {
+        "name": "com.castsoftware.rexx",
+        "href": "AIP/extensions/com.castsoftware.rexx"
+    },
+    "associatedValueName": "Fan-In",
+    "description": "This rule searches for all the Programs having the number of incoming calls too high. When computing the Fan-In of a program, multiple calls from the same callable are counted as one.\nThe threshold level is a parameter that can be changed at will.",
+    "output": "Associated to each Rexx Program with violations, the Quality Rule provides:\n- The Fan-In",
+    "rationale": "The higher the number of referenced Artifacts, the more difficult the maintenance and evolution as all updates in referenced Artifacts will have to be tested and taken into account.\nWhen many callers depend on one exec, any change to its arguments, return values, stack usage or shared variables can break all of them, so it is costly to change and risky to test.",
+    "reference": "CISQ : Excessive multi-tier fan-in/fan-out\nhttps://www.it-cisq.org/standards/code-quality-standards/",
+    "remediation": "Keep heavily used execs small, stable and focused on one task, with a documented interface (PARSE ARG signature, return values, RC conventions). Split execs that combine several unrelated services, so that each caller depends only on the part it needs. Put the exec under strict version control and give it its own regression test suite.",
+    "total": "Number of Rexx Programs",
+    "alternativeName": "Avoid Programs with High Fan-In (Rexx)",
+    "businessCriteria": [
+        {
+            "id": 66032,
+            "name": "Architectural Design",
+            "href": "AIP/business-criteria/66032"
+        },
+        {
+            "id": 60012,
+            "name": "Changeability",
+            "href": "AIP/business-criteria/60012"
+        },
+        {
+            "id": 60013,
+            "name": "Robustness",
+            "href": "AIP/business-criteria/60013"
+        },
+        {
+            "id": 60011,
+            "name": "Transferability",
+            "href": "AIP/business-criteria/60011"
+        }
+    ],
+    "technicalCriteria": [
+        {
+            "id": 61013,
+            "name": "Architecture - Object-level Dependencies",
+            "href": "AIP/technical-criteria/61013",
+            "weight": 5,
+            "critical": false
+        }
+    ],
+    "technologies": [
+        {
+            "id": 1014200,
+            "name": "Rexx",
+            "href": "AIP/technologies/1014200"
+        }
+    ],
+    "qualityStandards": [
+        
+    ],
+    "parameters": [
+        {
+            "name": "Max Fan-In",
+            "description": "Maximum Fan-In for Programs",
+            "technologies": [
+                {
+                    "id": 1014200,
+                    "name": "Rexx",
+                    "href": "AIP/technologies/1014200",
+                    "values": [
+                        5
+                    ]
+                }
+            ]
+        }
+    ],
+    "thresholds": [
+        50.0,
+        90.0,
+        95.0,
+        99.0
+    ]
+}
