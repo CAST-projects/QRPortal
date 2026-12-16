@@ -10,7 +10,7 @@
         "href": "AIP/extensions/com.castsoftware.easytrieve"
     },
     "associatedValueName": "Comment/Code ratio",
-    "description": "This quality rule reports all Easytrieve Programs with a comment/code ratio lower than X % (by default X=5)\nThe threshold is a parameter and can be changed at will.\nThe code and the comments of a Program are those outside its Procedures, Files and Reports: a Program with no such code is not checked.",
+    "description": "This quality rule reports all Easytrieve Programs with a comment/code ratio lower than X % (by default X=5)\nThe threshold is a parameter and can be changed at will.\nThe code and the comments of a Program include those of its Procedures, Files and Reports: a Program with no code is not checked.",
     "output": "This report lists all Easytrieve Programs with a comment/code ratio lower than X %\nIt provides the following information:\n- Program full name, comment/code ratio",
     "rationale": "Maintainability of the code is facilitated if there is documentation in the code. This rule will ensure there are comments within the Programs.",
     "remediation": "Enrich the code of the Programs with comments.",

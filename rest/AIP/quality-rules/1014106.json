@@ -9,7 +9,7 @@
         "name": "com.castsoftware.easytrieve",
         "href": "AIP/extensions/com.castsoftware.easytrieve"
     },
-    "description": "This quality rule reports all Easytrieve Programs with no comments.\nThe code and the comments of a Program are those outside its Procedures, Files and Reports: a Program with no such code is not checked.",
+    "description": "This quality rule reports all Easytrieve Programs with no comments.\nThe code and the comments of a Program include those of its Procedures, Files and Reports: a Program with no code is not checked.",
     "output": "This rule lists all undocumented Easytrieve Programs.\nIt provides the following information:\n- Program full name",
     "rationale": "Maintainability of the code is facilitated if there is documentation in the code. This rule will ensure there are comments within the Programs.",
     "reference": "CWE-1053: Missing Documentation for Design\nhttps://cwe.mitre.org/data/definitions/1053.html",
